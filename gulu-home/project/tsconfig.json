@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2015",
+    "module": "ES2015",
+    "strict": true,
+    "moduleResolution": "node",
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "outDir": "./temp/ts-output",
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "db://internal/*": ["*"],
+      "db://assets/*": ["./assets/*"]
+    }
+  }
+}

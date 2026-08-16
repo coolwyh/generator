@@ -1,0 +1,25 @@
+{
+  "id": 8,
+  "name": "轻重对照",
+  "chapter": 2,
+  "tileSize": 40,
+  "cols": 16,
+  "rows": 22,
+  "animals": [
+    { "type": "frog", "x": 4, "y": 17 },
+    { "type": "lion", "x": 11, "y": 17 }
+  ],
+  "homes": [
+    { "type": "frog", "x": 4, "y": 3 },
+    { "type": "lion", "x": 11, "y": 3 }
+  ],
+  "tiles": [
+    { "type": "wall", "x": 8, "y": 0, "w": 16, "h": 1 },
+    { "type": "wall", "x": 0, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 15, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 8, "y": 21, "w": 16, "h": 1 },
+    { "type": "ramp-se", "x": 5, "y": 10 },
+    { "type": "ramp-sw", "x": 10, "y": 10 }
+  ],
+  "solutionHint": ["down"]
+}

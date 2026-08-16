@@ -1,0 +1,11 @@
+{
+  "__version__": "1.0.1",
+  "information": {
+    "customSplash": {
+      "_value": false
+    },
+    "removeSplash": {
+      "_value": true
+    }
+  }
+}

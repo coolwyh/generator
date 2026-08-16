@@ -1,0 +1,31 @@
+{
+  "__version__": "1.0.9",
+  "macroConfig": {
+    "cleanupImageCache": true
+  },
+  "modules": {
+    "graphics": { "_value": true },
+    "gfx-webgl": { "_value": true },
+    "gfx-webgl2": { "_value": false },
+    "ui": { "_value": true },
+    "particle": { "_value": false },
+    "particle-2d": { "_value": true },
+    "physics-2d": {
+      "_value": true,
+      "_option": "physics-2d-box2d"
+    },
+    "physics": {
+      "_value": false,
+      "_option": "physics-ammo"
+    },
+    "audio": { "_value": true },
+    "video": { "_value": false },
+    "webview": { "_value": false },
+    "tween": { "_value": true },
+    "terrain": { "_value": false },
+    "spine": { "_value": false },
+    "dragon-bones": { "_value": false },
+    "tiled-map": { "_value": false },
+    "marionette": { "_value": false }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "description": "咕噜回家 微信小游戏工程配置模板。正式包请替换 appid。",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true
+  },
+  "compileType": "game",
+  "libVersion": "latest",
+  "appid": "touristappid",
+  "projectname": "gulu-home",
+  "isGameTourist": true
+}

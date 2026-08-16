@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "name": "第一次滚动",
+  "chapter": 1,
+  "tileSize": 40,
+  "cols": 16,
+  "rows": 22,
+  "animals": [{ "type": "frog", "x": 8, "y": 16 }],
+  "homes": [{ "type": "frog", "x": 8, "y": 2 }],
+  "tiles": [
+    { "type": "wall", "x": 8, "y": 0, "w": 16, "h": 1 },
+    { "type": "wall", "x": 0, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 15, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 8, "y": 21, "w": 16, "h": 1 }
+  ],
+  "solutionHint": ["down"]
+}

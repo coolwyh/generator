@@ -1,0 +1,27 @@
+{
+  "id": 11,
+  "name": "单向通行",
+  "chapter": 2,
+  "tileSize": 40,
+  "cols": 16,
+  "rows": 22,
+  "animals": [
+    { "type": "chick", "x": 3, "y": 16 },
+    { "type": "lion", "x": 3, "y": 8 }
+  ],
+  "homes": [
+    { "type": "chick", "x": 12, "y": 16 },
+    { "type": "lion", "x": 12, "y": 4 }
+  ],
+  "tiles": [
+    { "type": "wall", "x": 8, "y": 0, "w": 16, "h": 1 },
+    { "type": "wall", "x": 0, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 15, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 8, "y": 21, "w": 16, "h": 1 },
+    { "type": "snow", "x": 8, "y": 4, "w": 6, "h": 1 }
+  ],
+  "obstacles": [
+    { "type": "oneway", "x": 8, "y": 16, "dir": "right" }
+  ],
+  "solutionHint": ["right", "down"]
+}

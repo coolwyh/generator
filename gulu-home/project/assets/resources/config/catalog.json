@@ -1,0 +1,16 @@
+{
+  "animals": {
+    "frog": { "prefab": "prefabs/animals/Frog", "sprite": "textures/characters/frog" },
+    "chick": { "prefab": "prefabs/animals/Chick", "sprite": "textures/characters/chick" },
+    "fox": { "prefab": "prefabs/animals/Fox", "sprite": "textures/characters/fox" },
+    "lion": { "prefab": "prefabs/animals/Lion", "sprite": "textures/characters/lion" },
+    "dolphin": { "prefab": "prefabs/animals/Dolphin", "sprite": "textures/characters/dolphin" }
+  },
+  "homes": {
+    "frog": { "prefab": "prefabs/homes/HomeFrog", "sprite": "textures/homes/home-frog" },
+    "chick": { "prefab": "prefabs/homes/HomeChick", "sprite": "textures/homes/home-chick" },
+    "fox": { "prefab": "prefabs/homes/HomeFox", "sprite": "textures/homes/home-fox" },
+    "lion": { "prefab": "prefabs/homes/HomeLion", "sprite": "textures/homes/home-lion" },
+    "dolphin": { "prefab": "prefabs/homes/HomeDolphin", "sprite": "textures/homes/home-dolphin" }
+  }
+}

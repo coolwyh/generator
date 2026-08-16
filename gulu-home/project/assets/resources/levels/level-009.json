@@ -1,0 +1,21 @@
+{
+  "id": 9,
+  "name": "穿过传送门",
+  "chapter": 2,
+  "tileSize": 40,
+  "cols": 16,
+  "rows": 22,
+  "animals": [{ "type": "fox", "x": 3, "y": 16 }],
+  "homes": [{ "type": "fox", "x": 12, "y": 16 }],
+  "tiles": [
+    { "type": "wall", "x": 8, "y": 0, "w": 16, "h": 1 },
+    { "type": "wall", "x": 0, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 15, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 8, "y": 21, "w": 16, "h": 1 },
+    { "type": "wall", "x": 8, "y": 11, "w": 1, "h": 18 }
+  ],
+  "obstacles": [
+    { "type": "portal", "ax": 3, "ay": 4, "bx": 12, "by": 4 }
+  ],
+  "solutionHint": ["down", "up"]
+}

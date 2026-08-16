@@ -1,0 +1,18 @@
+{
+  "id": 4,
+  "name": "提前转向",
+  "chapter": 1,
+  "tileSize": 40,
+  "cols": 16,
+  "rows": 22,
+  "animals": [{ "type": "frog", "x": 3, "y": 12 }],
+  "homes": [{ "type": "frog", "x": 8, "y": 18 }],
+  "tiles": [
+    { "type": "wall", "x": 8, "y": 0, "w": 16, "h": 1 },
+    { "type": "wall", "x": 0, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 15, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 8, "y": 21, "w": 16, "h": 1 },
+    { "type": "wall", "x": 14, "y": 12, "w": 1, "h": 8 }
+  ],
+  "solutionHint": ["right", "up", "left"]
+}

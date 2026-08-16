@@ -1,0 +1,20 @@
+{
+  "id": 7,
+  "name": "雪地滑行",
+  "chapter": 2,
+  "tileSize": 40,
+  "cols": 16,
+  "rows": 22,
+  "animals": [{ "type": "fox", "x": 3, "y": 14 }],
+  "homes": [{ "type": "fox", "x": 13, "y": 3 }],
+  "tiles": [
+    { "type": "wall", "x": 8, "y": 0, "w": 16, "h": 1 },
+    { "type": "wall", "x": 0, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 15, "y": 11, "w": 1, "h": 22 },
+    { "type": "wall", "x": 8, "y": 21, "w": 16, "h": 1 },
+    { "type": "snow", "x": 4, "y": 3, "w": 4, "h": 1 },
+    { "type": "snow", "x": 8, "y": 3, "w": 4, "h": 1 },
+    { "type": "snow", "x": 12, "y": 3, "w": 3, "h": 1 }
+  ],
+  "solutionHint": ["down", "right"]
+}
