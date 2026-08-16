@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "assets-source"
-PROJ_TEX = ROOT / "project" / "assets" / "textures"
-PROJ_AUDIO = ROOT / "project" / "assets" / "audio"
+PROJ_TEX = ROOT / "gulu" / "assets" / "textures"
+PROJ_AUDIO = ROOT / "gulu" / "assets" / "audio"
 
 
 def ensure_dirs() -> None:

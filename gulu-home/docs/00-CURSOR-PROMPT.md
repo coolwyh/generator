@@ -13,7 +13,7 @@
 3. 发布平台：**微信小游戏**，`deviceOrientation = portrait`，设计分辨率 **750×1334**。
 4. 玩法以用户给的《咕噜回家》需求文档为准，细节以本仓库 `docs/` 和已有脚本为准。**不要发明新玩法、新动物、新障碍。**
 5. 不要做 V1.1 自定义关卡编辑器。只允许预留 `SaveManager` / 关卡 JSON 接口。
-6. 不要手写 `.meta` UUID 去覆盖 Creator 已生成的 meta。新资源丢进 `project/assets/` 让编辑器生成 meta。
+6. 不要手写 `.meta` UUID 去覆盖 Creator 已生成的 meta。新资源丢进 `gulu/assets/` 让编辑器生成 meta。
 7. 代码用 TypeScript，`strict` 友好；组件用 `cc._decorator`。物理入口只有 `GravityController.setDir()`。
 8. 先完成 **P0 可玩垂直切片**，再 P1、P2。不要一上来做 100 关美术。
 9. 资源优先使用仓库里已有 PNG/JPG/WAV。缺的才按 `docs/03-资源清单与生成提示词.md` 用图像生成补。
@@ -25,14 +25,14 @@
 
 ## 2. 工程位置
 
-- Creator 打开：`gulu-home/project/`
-- 脚本已在：`project/assets/scripts/`
-- 关卡 JSON：`project/assets/resources/levels/`
-- 纹理：`project/assets/textures/`
-- 音效：`project/assets/audio/sfx/`
-- 微信模板：`project/build-templates/wechatgame/`
+- Creator 打开：`gulu-home/gulu/`
+- 脚本已在：`gulu/assets/scripts/`
+- 关卡 JSON：`gulu/assets/resources/levels/`
+- 纹理：`gulu/assets/textures/`
+- 音效：`gulu/assets/audio/sfx/`
+- 微信模板：`gulu/build-templates/wechatgame/`
 
-若 `project/` 不能被 3.8.8 直接打开：用 Creator 新建 **空 2D 项目（3.8.8）**，项目名 `gulu-home`，然后把本仓库的 `assets/`、`build-templates/`、`settings/` 合并进去，保留 Creator 生成的 `library/`。
+若 `gulu/` 不能被 3.8.8 直接打开：用 Creator 新建 **空 2D 项目（3.8.8）**，项目名 `gulu`，然后把本仓库的 `assets/`、`build-templates/`、`settings/` 合并进去，保留 Creator 生成的 `library/`。
 
 ## 3. 必须创建的场景
 

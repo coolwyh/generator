@@ -13,6 +13,6 @@
   "compileType": "game",
   "libVersion": "latest",
   "appid": "touristappid",
-  "projectname": "gulu-home",
+  "projectname": "gulu",
   "isGameTourist": true
 }

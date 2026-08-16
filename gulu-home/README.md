@@ -6,7 +6,7 @@
 
 1. 安装 **Cocos Creator 3.8.8**（版本必须一致，不要用 3.8.2 / 3.8.6 顶替）。
 2. 把整个 `gulu-home/` 目录复制到本机。
-3. 用 Creator **打开 `gulu-home/project/`**（若打不开，按 `docs/02-工程目录与小游戏规范.md` 新建空 2D 工程后把 `assets/` `settings/` `build-templates/` 拷进去）。
+3. 用 Creator **打开 `gulu-home/gulu/`**（若打不开，按 `docs/02-工程目录与小游戏规范.md` 新建空 2D 工程后把 `assets/` `settings/` `build-templates/` 拷进去）。
 4. 在 Cursor 打开 `gulu-home/`，安装 **Cocos MCP**，把 `docs/00-CURSOR-PROMPT.md` **全文粘贴**给 Cursor，让它按文档生成场景、预制体和剩余关卡。
 5. 构建目标选 **WeChat Mini Game**，方向 **portrait**。
 
@@ -26,12 +26,12 @@
 
 ## 已经生成好的内容
 
-- `project/`：Cocos 3.8.8 工程骨架（脚本、关卡 JSON、纹理、音效、微信构建模板）
+- `gulu/`：Cocos 3.8.8 工程骨架（脚本、关卡 JSON、纹理、音效、微信构建模板）
 - `assets-source/`：Cursor 生成的原画（角色 / 家 / 障碍 / UI / 背景）
-- `project/assets/textures/`：已缩放、去底的游戏用图
-- `project/assets/audio/sfx/`：占位音效（可后续替换）
-- `project/assets/resources/levels/level-001.json` ~ `level-012.json`：前 12 关数据
-- `project/assets/scripts/`：核心玩法 TypeScript
+- `gulu/assets/textures/`：已缩放、去底的游戏用图
+- `gulu/assets/audio/sfx/`：占位音效（可后续替换）
+- `gulu/assets/resources/levels/level-001.json` ~ `level-012.json`：前 12 关数据
+- `gulu/assets/scripts/`：核心玩法 TypeScript
 
 ## 引擎硬约束
 

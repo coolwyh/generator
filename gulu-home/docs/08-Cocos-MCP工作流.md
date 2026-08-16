@@ -5,7 +5,7 @@
 ## 1. 连接前检查
 
 - Creator 版本显示 3.8.8
-- 打开的工程路径是 `gulu-home/project`
+- 打开的工程路径是 `gulu-home/gulu`
 - 脚本编译无红字
 - 项目设置里 2D 物理为 Box2D
 
