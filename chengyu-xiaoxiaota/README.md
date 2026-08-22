@@ -5,7 +5,8 @@ Cocos Creator **3.8.8** 竖屏 2D。玩法是羊了个羊式叠层 + 在 7 格�
 打开先到**首页大厅**：背景音乐、进入游戏、选择关卡、排行榜、收藏、分享、每日奖励、设置。点进入游戏才进对局。无体力、无内购。
 
 - 产品：`../docs/chengyu-game/功能清单.md`
-- 用 Cursor IDE 开发的详细步骤：`../docs/chengyu-game/开发步骤.md`
+- 用 Cursor + Cocos 3.8.8 + Cocos MCP 开发（素材也由 Cursor 生成）：`../docs/chengyu-game/开发步骤.md`  
+  新仓库请把文档放到 `wechat-game/docs/` 一起打开。
 
 ## 用 Creator 打开
 
