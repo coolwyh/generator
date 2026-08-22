@@ -43,14 +43,10 @@ function writeSave(save) {
   localStorage.setItem(SAVE_KEY, JSON.stringify(save));
 }
 
-function stageOf(levelId) {
-  if (levelId <= 40) return 'primary';
-  if (levelId <= 70) return 'junior';
-  return 'senior';
-}
-
-function stageLabel(stage) {
-  return { primary: '小学 · 简单', junior: '初中 · 进阶', senior: '高中 · 困难' }[stage];
+function difficultyOf(levelId) {
+  if (levelId <= 40) return 'easy';
+  if (levelId <= 70) return 'medium';
+  return 'hard';
 }
 
 function idiomCountOf(levelId) {
@@ -61,22 +57,22 @@ function idiomCountOf(levelId) {
   return 4 + (levelId % 2);
 }
 
-function withStage(list, stage) {
-  return list.map((item) => ({ ...item, stage }));
+function withDifficulty(list, difficulty) {
+  return list.map((item) => ({ ...item, difficulty }));
 }
 
 function flattenBank(bank) {
   return [
-    ...withStage(bank.primary, 'primary'),
-    ...withStage(bank.junior, 'junior'),
-    ...withStage(bank.senior, 'senior'),
+    ...withDifficulty(bank.easy, 'easy'),
+    ...withDifficulty(bank.medium, 'medium'),
+    ...withDifficulty(bank.hard, 'hard'),
   ];
 }
 
 function buildLevel(levelId, bank) {
-  const stage = stageOf(levelId);
+  const difficulty = difficultyOf(levelId);
   const count = idiomCountOf(levelId);
-  const pool = withStage(bank[stage], stage);
+  const pool = withDifficulty(bank[difficulty], difficulty);
   const start = ((levelId - 1) * 2) % Math.max(1, pool.length);
   const idioms = [];
   const used = new Set();
@@ -95,7 +91,7 @@ function buildLevel(levelId, bank) {
       if (levelId >= 80) decoys.push(decoyWord.word.charAt((levelId + 2) % 4));
     }
   }
-  return { id: levelId, stage, idioms, decoys, tutorial: levelId <= 3 };
+  return { id: levelId, difficulty, idioms, decoys, tutorial: levelId <= 3 };
 }
 
 class GameModel {
@@ -354,9 +350,9 @@ function show(id, on) {
   el.hidden = !on;
 }
 
-function setStageTheme(stage) {
-  $('app').classList.remove('stage-junior', 'stage-senior');
-  if (stage !== 'primary') $('app').classList.add(`stage-${stage}`);
+function setDifficultyTheme(difficulty) {
+  $('app').classList.remove('diff-medium', 'diff-hard');
+  if (difficulty !== 'easy') $('app').classList.add(`diff-${difficulty}`);
 }
 
 const bgm = {
@@ -410,8 +406,7 @@ function persist() {
 
 function refreshHome() {
   const level = Math.min(state.save.unlocked, TOTAL_LEVELS);
-  const label = stageLabel(stageOf(level));
-  if ($('homeProgress')) $('homeProgress').textContent = `${state.save.unlocked > 1 ? '继续' : '开始'} 第 ${level} 关 · ${label.split(' · ')[0]}`;
+  if ($('homeProgress')) $('homeProgress').textContent = `${state.save.unlocked > 1 ? '继续' : '开始'} 第 ${level} 关`;
   if ($('homeScore')) $('homeScore').textContent = `积分 ${state.save.score}`;
   if ($('playLabel')) $('playLabel').textContent = state.save.unlocked > 1 ? `进入游戏 · 第 ${level} 关` : '进入游戏';
   bgm.syncButton();
@@ -571,8 +566,7 @@ function showMeaning(idiom, after) {
 function refreshHud() {
   if (!state.model) return;
   $('levelChip').querySelector('b').textContent = `${state.challenge ? '试玩 · ' : ''}第 ${state.playLevel} 关`;
-  $('levelChip').querySelector('small').textContent = stageLabel(state.model.level.stage);
-  setStageTheme(state.model.level.stage);
+  setDifficultyTheme(state.model.level.difficulty);
   refreshProgress();
   refreshItems();
   persist();

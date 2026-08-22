@@ -1,10 +1,10 @@
-export type Stage = 'primary' | 'junior' | 'senior';
+export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export interface Idiom {
   word: string;
   pinyin: string;
   meaning: string;
-  stage: Stage;
+  difficulty: Difficulty;
 }
 
 export interface CardState {
@@ -18,7 +18,7 @@ export interface CardState {
 
 export interface LevelConfig {
   id: number;
-  stage: Stage;
+  difficulty: Difficulty;
   idioms: Idiom[];
   decoys: string[];
   tutorial: boolean;

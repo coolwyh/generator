@@ -1,18 +1,18 @@
-import type { Idiom, LevelConfig, Stage } from './Types';
+import type { Difficulty, Idiom, LevelConfig } from './Types';
 
 export interface IdiomBank {
-  primary: Omit<Idiom, 'stage'>[];
-  junior: Omit<Idiom, 'stage'>[];
-  senior: Omit<Idiom, 'stage'>[];
+  easy: Omit<Idiom, 'difficulty'>[];
+  medium: Omit<Idiom, 'difficulty'>[];
+  hard: Omit<Idiom, 'difficulty'>[];
 }
 
 export const TOTAL_LEVELS = 100;
 export const RESERVED_LEVELS = 200;
 
-export function stageOf(levelId: number): Stage {
-  if (levelId <= 40) return 'primary';
-  if (levelId <= 70) return 'junior';
-  return 'senior';
+export function difficultyOf(levelId: number): Difficulty {
+  if (levelId <= 40) return 'easy';
+  if (levelId <= 70) return 'medium';
+  return 'hard';
 }
 
 export function idiomCountOf(levelId: number): number {
@@ -23,22 +23,22 @@ export function idiomCountOf(levelId: number): number {
   return 4 + (levelId % 2);
 }
 
-function withStage(list: Omit<Idiom, 'stage'>[], stage: Stage): Idiom[] {
-  return list.map((item) => ({ ...item, stage }));
+function withDifficulty(list: Omit<Idiom, 'difficulty'>[], difficulty: Difficulty): Idiom[] {
+  return list.map((item) => ({ ...item, difficulty }));
 }
 
 export function flattenBank(bank: IdiomBank): Idiom[] {
   return [
-    ...withStage(bank.primary, 'primary'),
-    ...withStage(bank.junior, 'junior'),
-    ...withStage(bank.senior, 'senior'),
+    ...withDifficulty(bank.easy, 'easy'),
+    ...withDifficulty(bank.medium, 'medium'),
+    ...withDifficulty(bank.hard, 'hard'),
   ];
 }
 
 export function buildLevel(levelId: number, bank: IdiomBank): LevelConfig {
-  const stage = stageOf(levelId);
+  const difficulty = difficultyOf(levelId);
   const count = idiomCountOf(levelId);
-  const pool = withStage(bank[stage], stage);
+  const pool = withDifficulty(bank[difficulty], difficulty);
   const start = ((levelId - 1) * 2) % Math.max(1, pool.length);
   const idioms: Idiom[] = [];
   const used = new Set<string>();
@@ -59,7 +59,7 @@ export function buildLevel(levelId: number, bank: IdiomBank): LevelConfig {
   }
   return {
     id: levelId,
-    stage,
+    difficulty,
     idioms,
     decoys,
     tutorial: levelId <= 3,

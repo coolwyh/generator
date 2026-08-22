@@ -37,12 +37,12 @@ html, body {
   transition: background 400ms ease;
 }
 
-#app.stage-junior {
+#app.diff-medium {
   --bg-a: #d9eee4;
   --bg-b: #8fc4b3;
 }
 
-#app.stage-senior {
+#app.diff-hard {
   --bg-a: #eadcf3;
   --bg-b: #b49cc8;
 }

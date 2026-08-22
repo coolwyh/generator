@@ -1,5 +1,5 @@
 {
-  "primary": [
+  "easy": [
     { "word": "一心一意", "pinyin": "yī xīn yī yì", "meaning": "心思专一，没有杂念。" },
     { "word": "三心二意", "pinyin": "sān xīn èr yì", "meaning": "心里想着这样又想着那样，不专心。" },
     { "word": "守株待兔", "pinyin": "shǒu zhū dài tù", "meaning": "死守老经验，希望不劳而获。" },
@@ -78,7 +78,7 @@
     { "word": "千方百计", "pinyin": "qiān fāng bǎi jì", "meaning": "想尽一切办法。" },
     { "word": "万众一心", "pinyin": "wàn zhòng yī xīn", "meaning": "大家一条心。" }
   ],
-  "junior": [
+  "medium": [
     { "word": "温故知新", "pinyin": "wēn gù zhī xīn", "meaning": "复习旧的，能有新体会。" },
     { "word": "举一反三", "pinyin": "jǔ yī fǎn sān", "meaning": "从一件事类推，懂得许多类似的。" },
     { "word": "融会贯通", "pinyin": "róng huì ɡuàn tōng", "meaning": "把各方面知识融合，彻底明白。" },
@@ -130,7 +130,7 @@
     { "word": "推心置腹", "pinyin": "tuī xīn zhì fù", "meaning": "真心待人，毫无保留。" },
     { "word": "开诚布公", "pinyin": "kāi chénɡ bù ɡōnɡ", "meaning": "诚意待人，坦白无私。" }
   ],
-  "senior": [
+  "hard": [
     { "word": "醍醐灌顶", "pinyin": "tí hú ɡuàn dǐnɡ", "meaning": "一下子明白过来，受到启发。" },
     { "word": "殚精竭虑", "pinyin": "dān jīnɡ jié lǜ", "meaning": "用尽精力和心思。" },
     { "word": "鞭辟入里", "pinyin": "biān pì rù lǐ", "meaning": "分析透彻，能说到点子上。" },

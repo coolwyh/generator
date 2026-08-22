@@ -6,10 +6,10 @@ import assert from 'node:assert/strict';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const bank = JSON.parse(readFileSync(join(root, 'assets/data/idioms.json'), 'utf8'));
 
-function stageOf(levelId) {
-  if (levelId <= 40) return 'primary';
-  if (levelId <= 70) return 'junior';
-  return 'senior';
+function difficultyOf(levelId) {
+  if (levelId <= 40) return 'easy';
+  if (levelId <= 70) return 'medium';
+  return 'hard';
 }
 
 function idiomCountOf(levelId) {
@@ -21,9 +21,9 @@ function idiomCountOf(levelId) {
 }
 
 function buildLevel(levelId) {
-  const stage = stageOf(levelId);
+  const difficulty = difficultyOf(levelId);
   const count = idiomCountOf(levelId);
-  const pool = bank[stage];
+  const pool = bank[difficulty];
   const start = ((levelId - 1) * 2) % pool.length;
   const idioms = [];
   const used = new Set();
@@ -33,7 +33,7 @@ function buildLevel(levelId) {
     used.add(item.word);
     idioms.push(item);
   }
-  return { stage, idioms };
+  return { difficulty, idioms };
 }
 
 for (let i = 1; i <= 100; i++) {
@@ -47,11 +47,11 @@ for (let i = 1; i <= 100; i++) {
 }
 
 assert.equal(buildLevel(1).idioms[0].word, '一心一意');
-assert.equal(stageOf(12), 'primary');
-assert.equal(stageOf(61), 'junior');
-assert.equal(stageOf(80), 'senior');
+assert.equal(difficultyOf(12), 'easy');
+assert.equal(difficultyOf(61), 'medium');
+assert.equal(difficultyOf(80), 'hard');
 
-const words = [...bank.primary, ...bank.junior, ...bank.senior].map((item) => item.word);
+const words = [...bank.easy, ...bank.medium, ...bank.hard].map((item) => item.word);
 assert.equal(new Set(words).size, words.length, 'idiom words must be unique');
 
 console.log(`ok: 100 levels, ${words.length} idioms`);
