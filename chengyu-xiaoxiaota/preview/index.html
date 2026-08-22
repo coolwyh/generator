@@ -9,51 +9,68 @@
 <body>
   <div id="app">
     <div class="phone" id="phone">
-      <header class="topbar">
-        <button class="icon-btn" id="btnSettings" type="button">设</button>
-        <button class="level-chip" id="levelChip" type="button">
-          <b>第 1 关</b>
-          <small>小学 · 简单</small>
-        </button>
-        <button class="icon-btn" id="btnAlbum" type="button">藏</button>
-      </header>
-      <div class="meta">
-        <span id="scoreLabel">积分 0</span>
-        <button class="text-btn" id="btnShare" type="button" style="width:auto;height:28px;padding:0 10px;margin:0;">分享本关</button>
-        <span id="progressText">0 / 1</span>
-      </div>
-      <div class="progress"><i id="progressBar"></i></div>
-      <div class="board" id="board"></div>
-      <footer class="dock">
-        <div class="items">
-          <button class="item-btn" id="btnUndo" type="button">撤回×2</button>
-          <button class="item-btn" id="btnShuffle" type="button">洗牌×1</button>
-          <button class="item-btn" id="btnHint" type="button">提示×2</button>
-        </div>
-        <div class="slots" id="slots">
-          <div class="slot" data-index="0"></div>
-          <div class="slot" data-index="1"></div>
-          <div class="slot" data-index="2"></div>
-          <div class="slot" data-index="3"></div>
-          <div class="slot" data-index="4"></div>
-          <div class="slot" data-index="5"></div>
-          <div class="slot" data-index="6"></div>
-        </div>
-      </footer>
-
-      <div class="mask" id="guide" hidden>
-        <div class="guide-text" id="guideText" style="bottom: 220px;"></div>
-      </div>
-
-      <section class="cover" id="cover" hidden>
-        <div class="panel">
-          <h1>成语消消塔</h1>
-          <p>点开果冻字卡，在 7 格槽里排成成语。没有体力，失败看广告就能复活。</p>
-          <button class="primary-btn" id="btnPlay" type="button"><span id="playLabel">开始游戏</span></button>
-          <div class="row">
-            <button class="ghost-btn" id="btnDaily" type="button">每日广告</button>
-            <button class="ghost-btn" id="btnRank" type="button">好友榜</button>
+      <section class="home" id="home">
+        <header class="home-top">
+          <button class="icon-btn" id="btnMusic" type="button">♪ 开</button>
+          <button class="icon-btn" id="btnSettings" type="button">设置</button>
+        </header>
+        <div class="home-hero">
+          <div class="home-tower" aria-hidden="true">
+            <span class="jelly deco" style="--jelly:#f3c27a;left:38%;top:62%;">成</span>
+            <span class="jelly deco" style="--jelly:#8fd0c4;left:58%;top:62%;">语</span>
+            <span class="jelly deco" style="--jelly:#f0a07a;left:32%;top:32%;">消</span>
+            <span class="jelly deco" style="--jelly:#c9b4f0;left:50%;top:28%;">消</span>
+            <span class="jelly deco" style="--jelly:#f2d56b;left:68%;top:36%;">塔</span>
           </div>
+          <h1>成语消消塔</h1>
+          <p id="homeProgress">继续 第 1 关 · 小学</p>
+          <p id="homeScore">积分 0</p>
+        </div>
+        <div class="home-main">
+          <button class="primary-btn play-btn" id="btnPlay" type="button"><span id="playLabel">进入游戏</span></button>
+          <button class="ghost-btn" id="btnLevels" type="button">选择关卡</button>
+        </div>
+        <nav class="home-actions">
+          <button type="button" id="btnRank"><i>榜</i><span>排行榜</span></button>
+          <button type="button" id="btnAlbum"><i>藏</i><span>收藏</span></button>
+          <button type="button" id="btnShare"><i>享</i><span>分享</span></button>
+          <button type="button" id="btnDaily"><i>礼</i><span>每日</span></button>
+        </nav>
+      </section>
+
+      <section class="battle" id="battle" hidden>
+        <header class="topbar">
+          <button class="icon-btn" id="btnHome" type="button">回</button>
+          <button class="level-chip" id="levelChip" type="button">
+            <b>第 1 关</b>
+            <small>小学 · 简单</small>
+          </button>
+          <button class="icon-btn" id="btnPause" type="button">停</button>
+        </header>
+        <div class="meta">
+          <span id="scoreLabel">积分 0</span>
+          <span id="progressText">0 / 1</span>
+        </div>
+        <div class="progress"><i id="progressBar"></i></div>
+        <div class="board" id="board"></div>
+        <footer class="dock">
+          <div class="items">
+            <button class="item-btn" id="btnUndo" type="button">撤回×2</button>
+            <button class="item-btn" id="btnShuffle" type="button">洗牌×1</button>
+            <button class="item-btn" id="btnHint" type="button">提示×2</button>
+          </div>
+          <div class="slots" id="slots">
+            <div class="slot" data-index="0"></div>
+            <div class="slot" data-index="1"></div>
+            <div class="slot" data-index="2"></div>
+            <div class="slot" data-index="3"></div>
+            <div class="slot" data-index="4"></div>
+            <div class="slot" data-index="5"></div>
+            <div class="slot" data-index="6"></div>
+          </div>
+        </footer>
+        <div class="mask" id="guide" hidden>
+          <div class="guide-text" id="guideText" style="bottom: 220px;"></div>
         </div>
       </section>
 
@@ -73,6 +90,7 @@
           <button class="primary-btn" id="btnNext" type="button">下一关</button>
           <button class="ghost-btn" id="btnDouble" type="button">看广告，积分 ×2</button>
           <button class="ghost-btn" id="btnWinShare" type="button">分享这关给好友</button>
+          <button class="ghost-btn" id="btnWinHome" type="button">回首页</button>
         </div>
       </section>
 
@@ -83,6 +101,7 @@
           <button class="primary-btn" id="btnRevive" type="button">看广告复活</button>
           <button class="ghost-btn" id="btnRetry" type="button">重开本关</button>
           <button class="ghost-btn" id="btnFailShare" type="button">分享求助</button>
+          <button class="ghost-btn" id="btnFailHome" type="button">回首页</button>
         </div>
       </section>
 
@@ -108,6 +127,8 @@
         <div class="panel">
           <h2>设置</h2>
           <p>
+            <label><input id="chkMusic" type="checkbox"> 音乐</label>
+            &nbsp;&nbsp;
             <label><input id="chkSound" type="checkbox"> 音效</label>
             &nbsp;&nbsp;
             <label><input id="chkVibrate" type="checkbox"> 振动</label>

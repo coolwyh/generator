@@ -25,6 +25,7 @@ function defaultSave() {
     adItemDate: '',
     adItemCounts: { undo: 0, shuffle: 0, hint: 0 },
     sound: true,
+    music: true,
     vibrate: true,
     privacyAccepted: false,
   };
@@ -358,9 +359,72 @@ function setStageTheme(stage) {
   if (stage !== 'primary') $('app').classList.add(`stage-${stage}`);
 }
 
+const bgm = {
+  ctx: null,
+  timer: null,
+  start() {
+    if (!state.save.music) return;
+    this.stop();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    this.ctx = new AudioCtx();
+    const notes = [392, 440, 494, 523, 494, 440];
+    let step = 0;
+    const tick = () => {
+      if (!this.ctx) return;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[step % notes.length];
+      gain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, this.ctx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.46);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.48);
+      step += 1;
+    };
+    tick();
+    this.timer = setInterval(tick, 520);
+  },
+  stop() {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    if (this.ctx) {
+      this.ctx.close();
+      this.ctx = null;
+    }
+  },
+  syncButton() {
+    if ($('btnMusic')) $('btnMusic').textContent = state.save.music ? '♪ 开' : '♪ 关';
+    if ($('chkMusic')) $('chkMusic').checked = state.save.music;
+  },
+};
+
 function persist() {
   writeSave(state.save);
-  $('scoreLabel').textContent = `积分 ${state.save.score}`;
+  if ($('scoreLabel')) $('scoreLabel').textContent = `积分 ${state.save.score}`;
+  refreshHome();
+}
+
+function refreshHome() {
+  const level = Math.min(state.save.unlocked, TOTAL_LEVELS);
+  const label = stageLabel(stageOf(level));
+  if ($('homeProgress')) $('homeProgress').textContent = `${state.save.unlocked > 1 ? '继续' : '开始'} 第 ${level} 关 · ${label.split(' · ')[0]}`;
+  if ($('homeScore')) $('homeScore').textContent = `积分 ${state.save.score}`;
+  if ($('playLabel')) $('playLabel').textContent = state.save.unlocked > 1 ? `进入游戏 · 第 ${level} 关` : '进入游戏';
+  bgm.syncButton();
+}
+
+function showHome() {
+  show('battle', false);
+  show('win', false);
+  show('fail', false);
+  show('guide', false);
+  show('home', true);
+  refreshHome();
+  if (state.save.music) bgm.start();
 }
 
 function itemLabel(kind) {
@@ -593,13 +657,14 @@ function startLevel(levelId, challenge = false) {
   state.doubled = false;
   state.model = new GameModel(buildLevel(levelId, state.bank));
   state.tutorialStep = levelId <= 3 ? 1 : 0;
-  show('cover', false);
+  show('home', false);
   show('win', false);
   show('fail', false);
   show('levels', false);
   show('album', false);
   show('settings', false);
   show('rank', false);
+  show('battle', true);
   afterBoardChange();
   renderTutorial();
 }
@@ -692,12 +757,13 @@ function giveRandomItem() {
 }
 
 async function shareLevel() {
+  const levelId = state.model ? state.playLevel : Math.min(state.save.unlocked, TOTAL_LEVELS);
   const url = new URL(window.location.href);
-  url.searchParams.set('level', String(state.playLevel));
+  url.searchParams.set('level', String(levelId));
   let ok = false;
   try {
     if (navigator.share) {
-      await navigator.share({ title: `成语消消塔 第${state.playLevel}关`, url: url.toString() });
+      await navigator.share({ title: `成语消消塔 第${levelId}关`, url: url.toString() });
       ok = true;
     }
   } catch {
@@ -761,6 +827,7 @@ function fillAlbum() {
 
 function bindUi() {
   $('btnSettings').onclick = () => {
+    $('chkMusic').checked = state.save.music;
     $('chkSound').checked = state.save.sound;
     $('chkVibrate').checked = state.save.vibrate;
     show('settings', true);
@@ -770,9 +837,23 @@ function bindUi() {
     show('album', true);
   };
   $('btnShare').onclick = shareLevel;
+  $('btnLevels').onclick = () => {
+    fillLevels();
+    show('levels', true);
+  };
   $('levelChip').onclick = () => {
     fillLevels();
     show('levels', true);
+  };
+  $('btnHome').onclick = showHome;
+  $('btnPause').onclick = showHome;
+  $('btnWinHome').onclick = showHome;
+  $('btnFailHome').onclick = showHome;
+  $('btnMusic').onclick = () => {
+    state.save.music = !state.save.music;
+    persist();
+    if (state.save.music) bgm.start();
+    else bgm.stop();
   };
   $('btnUndo').onclick = () => {
     if (!state.model || state.busy) return;
@@ -864,7 +945,14 @@ function bindUi() {
     state.save.privacyAccepted = true;
     persist();
     show('privacy', false);
-    show('cover', true);
+    showHome();
+    bgm.start();
+  };
+  $('chkMusic').onchange = () => {
+    state.save.music = $('chkMusic').checked;
+    persist();
+    if (state.save.music) bgm.start();
+    else bgm.stop();
   };
   $('chkSound').onchange = () => {
     state.save.sound = $('chkSound').checked;
@@ -897,13 +985,12 @@ async function boot() {
   const res = await fetch('../assets/data/idioms.json');
   state.bank = await res.json();
   bindUi();
-  $('scoreLabel').textContent = `积分 ${state.save.score}`;
-  $('playLabel').textContent = state.save.unlocked > 1 ? `继续第 ${state.save.unlocked} 关` : '开始游戏';
+  refreshHome();
   if (!state.save.privacyAccepted) {
     show('privacy', true);
     return;
   }
-  if (!launchFromQuery()) show('cover', true);
+  if (!launchFromQuery()) showHome();
 }
 
 boot().catch((err) => {

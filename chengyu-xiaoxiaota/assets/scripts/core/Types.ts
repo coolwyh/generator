@@ -36,6 +36,7 @@ export interface SaveData {
   adItemDate: string;
   adItemCounts: { undo: number; shuffle: number; hint: number };
   sound: boolean;
+  music: boolean;
   vibrate: boolean;
   privacyAccepted: boolean;
 }

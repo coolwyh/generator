@@ -15,6 +15,7 @@ export function defaultSave(): SaveData {
     adItemDate: '',
     adItemCounts: { undo: 0, shuffle: 0, hint: 0 },
     sound: true,
+    music: true,
     vibrate: true,
     privacyAccepted: false,
   };
